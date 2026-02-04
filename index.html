@@ -1,0 +1,574 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ibra Store - Modern Clothing Store</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=Fraunces:opsz,wght@9..144,600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="fonts/cairo.css" />
+  </head>
+  <body>
+    <div class="bg-image" aria-hidden="true"></div>
+    <div class="page">
+      <header class="site-header">
+        <div class="logo" data-i18n="brand">Ibra Store</div>
+        <nav class="nav">
+          <a href="#home" data-i18n="nav.home">Home</a>
+          <a href="#productShowcase" data-i18n="nav.trends">Trends</a>
+          <a href="#categories" data-i18n="nav.categories">Categories</a>
+          <a href="#offers" data-i18n="nav.offers">Offers</a>
+          <a href="#blog" data-i18n="nav.blog">Blog</a>
+        </nav>
+        <div class="actions">
+          <button class="ghost" id="authToggle" type="button" data-i18n="actions.signin">
+            Sign in
+          </button>
+          <button class="ghost lang-toggle" id="langToggle" type="button" aria-label="Language">
+            AR
+          </button>
+          <button class="ghost theme-toggle" id="themeToggle" type="button" aria-label="Theme">
+            🌙
+          </button>
+          <div class="notif-wrap" id="notifWrap">
+            <button class="ghost notif-button" id="notifButton" type="button" aria-label="Notifications">
+              <span class="icon-bell" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                  <path
+                    d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 1 0-14 0v5l-2 2v1h18v-1l-2-2Z"
+                  />
+                </svg>
+              </span>
+              <span class="badge is-hidden" id="notifCount">0</span>
+            </button>
+            <div class="notif-panel" id="notifPanel" aria-hidden="true">
+              <h4 data-i18n="admin.alerts">Inventory alerts</h4>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+          <button class="ghost" id="adminToggle" type="button" data-i18n="actions.admin">
+            Admin
+          </button>
+          <button class="cart" id="cartButton">
+            <span data-i18n="actions.cart">Cart</span>
+            <span id="cartCount">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="showcase-hero" id="home">
+          <div class="showcase-hero-grid">
+            <div class="hero-card hero-card-large">
+              <div class="hero-card-content">
+                <p class="eyebrow" data-i18n="showcaseHero.eyebrow">Trend edit</p>
+                <h2 data-i18n="showcaseHero.title">Trendy fashion clothes</h2>
+                <p class="lead" data-i18n="showcaseHero.lead">
+                  New season collection. Mix layers and build a clean modern look.
+                </p>
+                <button class="primary" data-i18n="showcaseHero.cta">Shop now</button>
+              </div>
+              <div class="hero-card-media">
+                <img src="assets/categories/women.jpg" alt="Trend look" />
+              </div>
+            </div>
+            <div class="hero-card hero-card-small hero-card-top">
+              <div class="hero-card-content">
+                <p class="eyebrow" data-i18n="showcaseHero.offerEyebrow">25% off</p>
+                <h3 data-i18n="showcaseHero.offerTitle">Everything</h3>
+                <button class="ghost" data-i18n="showcaseHero.offerCta">Shop now</button>
+              </div>
+              <div class="hero-card-media">
+                <img src="assets/categories/accessories.jpg" alt="Offer" />
+              </div>
+            </div>
+            <div class="hero-card hero-card-small hero-card-bottom">
+              <div class="hero-card-content">
+                <p class="eyebrow" data-i18n="showcaseHero.menEyebrow">New drop</p>
+                <h3 data-i18n="showcaseHero.menTitle">Men collection</h3>
+                <button class="ghost" data-i18n="showcaseHero.menCta">Shop now</button>
+              </div>
+              <div class="hero-card-media">
+                <img src="assets/categories/men.jpg" alt="Men collection" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="productShowcase" class="section showcase">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow" data-i18n="showcase.eyebrow">Trend picks</p>
+              <h2 data-i18n="showcase.title">Curated blocks & best sellers</h2>
+            </div>
+          </div>
+          <div class="showcase-layout">
+            <aside class="showcase-sidebar">
+              <div class="showcase-panel">
+                <h4 data-i18n="showcase.topSellers">Top sellers</h4>
+                <div class="mini-list" id="showcaseTop"></div>
+              </div>
+              <div class="showcase-panel banner">
+                <div>
+                  <p class="eyebrow" data-i18n="showcase.bannerEyebrow">Season offer</p>
+                  <h3 data-i18n="showcase.bannerTitle">Summer fashion 50% off</h3>
+                  <button class="ghost" data-i18n="showcase.bannerCta">Shop now</button>
+                </div>
+              </div>
+              <div class="showcase-panel">
+                <h4 data-i18n="showcase.newArrivals">New products</h4>
+                <div class="mini-list" id="showcaseNew"></div>
+              </div>
+            </aside>
+            <div class="showcase-main">
+              <div class="feature-grid">
+                <div class="feature-card feature-large" id="showcaseFeatureLarge">
+                  <div>
+                    <p class="eyebrow" data-i18n="showcase.featureEyebrow">Trending</p>
+                    <h3 data-i18n="showcase.featureTitle">Trendy fashion clothes</h3>
+                    <p class="lead" data-i18n="showcase.featureLead">
+                      Fresh edits, soft tailoring, and modern silhouettes.
+                    </p>
+                    <button class="primary" data-i18n="showcase.featureCta">Shop now</button>
+                  </div>
+                </div>
+                <div class="feature-card feature-small" id="showcaseFeatureSmallA"></div>
+              </div>
+              <div class="product-grid" id="showcaseGrid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section categories-showcase" id="categories">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow" data-i18n="categories.eyebrow">Categories</p>
+              <h2 data-i18n="categories.title">Build your wardrobe</h2>
+            </div>
+          </div>
+          <div class="category-circles">
+            <div class="category-circle" data-category="Men">
+              <img src="assets/categories/men.jpg" alt="Men" />
+              <span data-i18n="categories.men">Men</span>
+            </div>
+            <div class="category-circle" data-category="Women">
+              <img src="assets/categories/women.jpg" alt="Women" />
+              <span data-i18n="categories.women">Women</span>
+            </div>
+            <div class="category-circle" data-category="Kids">
+              <img src="assets/categories/kids.jpg" alt="Kids" />
+              <span data-i18n="categories.kids">Kids</span>
+            </div>
+            <div class="category-circle" data-category="Accessories">
+              <img src="assets/categories/accessories.jpg" alt="Accessories" />
+              <span data-i18n="categories.accessories">Accessories</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="products" class="section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow" data-i18n="products.eyebrow">Best selling</p>
+              <h2 data-i18n="products.title">Explore all in this week</h2>
+            </div>
+            <div class="filters">
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search products"
+                data-i18n-placeholder="products.search"
+              />
+              <select id="categoryFilter" aria-label="Category"></select>
+              <select id="priceFilter" aria-label="Price"></select>
+              <button class="ghost" id="resetFilters" data-i18n="products.reset">Reset</button>
+            </div>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section class="section promo-wide" id="offers">
+          <div class="promo-wide-card">
+            <div>
+              <p class="eyebrow" data-i18n="promoWide.eyebrow">Special offer</p>
+              <h2 data-i18n="promoWide.title">Sale up to 50% off</h2>
+              <p class="lead" data-i18n="promoWide.lead">New winter season fashion collection.</p>
+            </div>
+            <button class="primary" data-i18n="promoWide.cta">Shop now</button>
+          </div>
+        </section>
+
+        <section class="section services">
+          <div class="services-grid">
+            <div class="service-card">
+              <h4 data-i18n="services.supportTitle">24/7 Free Support</h4>
+              <p data-i18n="services.supportLead">Online support 24/7</p>
+            </div>
+            <div class="service-card">
+              <h4 data-i18n="services.moneyTitle">Money back guarantee</h4>
+              <p data-i18n="services.moneyLead">100% secure payment</p>
+            </div>
+            <div class="service-card">
+              <h4 data-i18n="services.giftTitle">Special gift cards</h4>
+              <p data-i18n="services.giftLead">Give the perfect gift</p>
+            </div>
+            <div class="service-card">
+              <h4 data-i18n="services.deliveryTitle">Worldwide shipping</h4>
+              <p data-i18n="services.deliveryLead">On order over $99</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section blog" id="blog">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow" data-i18n="blog.eyebrow">Latest Blog Post</p>
+              <h2 data-i18n="blog.title">Style journal</h2>
+            </div>
+          </div>
+          <div class="blog-grid">
+            <article class="blog-card">
+              <img src="assets/categories/women.jpg" alt="Blog 1" />
+              <div>
+                <p class="eyebrow">25 May 2026</p>
+                <h3 data-i18n="blog.card1">Lookbook: soft tailoring layers</h3>
+                <button class="ghost" data-i18n="blog.read">Read more</button>
+              </div>
+            </article>
+            <article class="blog-card">
+              <img src="assets/categories/men.jpg" alt="Blog 2" />
+              <div>
+                <p class="eyebrow">22 May 2026</p>
+                <h3 data-i18n="blog.card2">Street to studio essentials</h3>
+                <button class="ghost" data-i18n="blog.read">Read more</button>
+              </div>
+            </article>
+            <article class="blog-card">
+              <img src="assets/categories/accessories.jpg" alt="Blog 3" />
+              <div>
+                <p class="eyebrow">20 May 2026</p>
+                <h3 data-i18n="blog.card3">Accessories that lift a look</h3>
+                <button class="ghost" data-i18n="blog.read">Read more</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <h3 data-i18n="brand">Ibra Store</h3>
+          <p data-i18n="footer.tagline">Modern clothing, curated daily.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#" data-i18n="footer.shipping">Shipping</a>
+          <a href="#" data-i18n="footer.returns">Returns</a>
+          <a href="#" data-i18n="footer.care">Care guide</a>
+          <a href="#" data-i18n="footer.instagram">Instagram</a>
+        </div>
+      </footer>
+    </div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="cart-header">
+        <h3 data-i18n="cart.title">Your cart</h3>
+        <button class="ghost" id="cartClose" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div>
+          <span data-i18n="cart.subtotal">Subtotal</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <div class="payment-box">
+          <p class="eyebrow" data-i18n="payment.title">Payment method</p>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="vodafone" checked />
+            <span data-i18n="payment.vodafone">Vodafone Cash</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="instapay" />
+            <span data-i18n="payment.instapay">InstaPay</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="wallet" />
+            <span data-i18n="payment.wallets">Mobile Wallets (Egypt)</span>
+          </label>
+        </div>
+        <button class="primary" id="confirmOrder" data-i18n="payment.confirm">Confirm order</button>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <section class="product-panel" id="productPanel" aria-hidden="true">
+      <div class="product-card-lg">
+        <button class="ghost product-close" id="productClose" type="button" aria-label="Close">&times;</button>
+        <div class="product-detail-grid">
+          <div class="product-gallery">
+            <div class="product-main" id="productMain"></div>
+            <div class="product-thumbs" id="productThumbs"></div>
+          </div>
+          <div class="product-meta">
+            <p class="eyebrow" id="detailProductCategory"></p>
+            <h3 id="productTitle"></h3>
+            <p class="lead product-note" id="detailProductNote"></p>
+            <div class="product-rating">
+              <div class="stars" id="productStars" aria-hidden="true"></div>
+              <span class="rating-value" id="productRatingValue"></span>
+              <span class="rating-count" id="productRatingCount"></span>
+            </div>
+            <p class="price" id="detailProductPrice"></p>
+            <div class="option-group">
+              <p class="eyebrow" data-i18n="product.colors">Colors</p>
+              <div class="chip-row" id="productColors"></div>
+            </div>
+            <div class="option-group">
+              <p class="eyebrow" data-i18n="product.sizes">Sizes</p>
+              <div class="chip-row" id="productSizes"></div>
+            </div>
+            <div class="option-group">
+              <p class="eyebrow" data-i18n="product.qty">Quantity</p>
+              <div class="qty qty-large">
+                <button type="button" id="productQtyDec">-</button>
+                <span id="productQtyValue">1</span>
+                <button type="button" id="productQtyInc">+</button>
+              </div>
+            </div>
+            <div class="shipping-note" id="productShipping" data-i18n="product.shipping">
+              Ships in 2-4 days with easy returns.
+            </div>
+            <div class="product-actions">
+              <button class="primary" id="productAdd" data-i18n="product.add">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="product-suggest">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-i18n="product.relatedEyebrow">You might also like</p>
+            <h4 data-i18n="product.relatedTitle">Related picks</h4>
+          </div>
+        </div>
+        <div class="product-grid product-grid-compact" id="productSuggestions"></div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="adminPanel" aria-hidden="true">
+      <div class="admin-card">
+        <div class="admin-header">
+          <h3 data-i18n="admin.title">Product manager</h3>
+          <button class="ghost" id="adminClose" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="admin-tabs">
+          <button class="ghost tab-button is-active" id="tabProducts" type="button" data-i18n="admin.tab.products">
+            Products
+          </button>
+          <button class="ghost tab-button" id="tabInventory" type="button" data-i18n="admin.tab.inventory">
+            Inventory
+          </button>
+          <button class="ghost tab-button" id="tabUsers" type="button" data-i18n="admin.tab.users">
+            Users
+          </button>
+          <button class="ghost tab-button" id="tabBackup" type="button" data-i18n="admin.tab.backup">
+            Backup
+          </button>
+        </div>
+        <section class="admin-tab is-active" id="productsTab">
+        <div class="admin-header">
+          <h4 data-i18n="admin.reportProducts">Products report</h4>
+          <button class="ghost" id="printProductsReport" type="button" data-i18n="admin.print">
+            Print
+          </button>
+        </div>
+        <form class="admin-form" id="adminForm">
+          <input type="text" id="productSku" placeholder="SKU" data-i18n-placeholder="admin.sku" />
+          <input type="text" id="productName" placeholder="Product name" data-i18n-placeholder="admin.name" required />
+          <select id="productCategory" aria-label="Category" required>
+            <option value="Men" data-i18n="categories.men">Men</option>
+            <option value="Women" data-i18n="categories.women">Women</option>
+            <option value="Kids" data-i18n="categories.kids">Kids</option>
+            <option value="Accessories" data-i18n="categories.accessories">Accessories</option>
+          </select>
+          <input type="number" id="productPrice" placeholder="Price" data-i18n-placeholder="admin.price" required />
+          <input type="number" id="productStock" placeholder="Stock" data-i18n-placeholder="admin.stock" min="0" />
+          <input
+            type="number"
+            id="productLowStock"
+            placeholder="Low stock alert at"
+            data-i18n-placeholder="admin.lowStock"
+            min="0"
+          />
+          <input type="text" id="productImage" placeholder="Image URL (optional)" data-i18n-placeholder="admin.image" />
+          <input
+            type="file"
+            id="productImageFile"
+            accept="image/*"
+            data-i18n-placeholder="admin.upload"
+          />
+          <textarea id="productNote" placeholder="Short description" data-i18n-placeholder="admin.note"></textarea>
+          <button class="primary" type="submit" data-i18n="admin.add">Add product</button>
+        </form>
+        <div class="admin-list" id="adminList"></div>
+        <h4 data-i18n="admin.payments">Payment submissions</h4>
+        <div class="admin-list" id="paymentList"></div>
+        </section>
+        <section class="admin-tab" id="inventoryTab">
+          <div class="admin-header">
+            <h4 data-i18n="admin.inventory">Inventory report</h4>
+            <button class="ghost" id="exportInventoryAlt" type="button" data-i18n="admin.exportPdf">
+              Export PDF
+            </button>
+            <button class="ghost" id="printInventoryReport" type="button" data-i18n="admin.print">
+              Print
+            </button>
+          </div>
+          <div class="inventory-filters">
+            <input
+              type="search"
+              id="inventorySearch"
+              placeholder="Search product"
+              data-i18n-placeholder="admin.inventorySearch"
+            />
+            <select id="inventoryCategory" aria-label="Category">
+              <option value="all" data-i18n="admin.inventoryAll">All categories</option>
+              <option value="Men" data-i18n="categories.men">Men</option>
+              <option value="Women" data-i18n="categories.women">Women</option>
+              <option value="Kids" data-i18n="categories.kids">Kids</option>
+              <option value="Accessories" data-i18n="categories.accessories">Accessories</option>
+            </select>
+            <select id="inventoryStockFilter" aria-label="Stock">
+              <option value="all" data-i18n="admin.inventoryStockAll">All stock</option>
+              <option value="low" data-i18n="admin.inventoryStockLow">Low stock only</option>
+              <option value="out" data-i18n="admin.inventoryStockOut">Out of stock</option>
+            </select>
+            <button class="ghost" id="restoreProducts" type="button" data-i18n="admin.restore">
+              Restore
+            </button>
+            <button class="ghost" id="backupProducts" type="button" data-i18n="admin.backup">
+              Backup
+            </button>
+            <input type="file" id="restoreFile" accept="application/json" hidden />
+          </div>
+          <div class="admin-list" id="inventoryReportAlt"></div>
+        </section>
+        <section class="admin-tab" id="usersTab">
+          <div class="admin-header">
+            <h4 data-i18n="admin.users">Users</h4>
+            <select id="userRoleFilter" aria-label="User role">
+              <option value="all" data-i18n="admin.usersAll">All roles</option>
+              <option value="admin">Admin</option>
+              <option value="management">Management</option>
+              <option value="staff">Staff</option>
+              <option value="customer">Customer</option>
+            </select>
+          </div>
+          <div class="admin-list" id="userList"></div>
+          <h4 data-i18n="admin.roleLog">Role change log</h4>
+          <div class="admin-list" id="roleLog"></div>
+        </section>
+        <section class="admin-tab" id="backupTab">
+          <div class="admin-header">
+            <h4 data-i18n="admin.backupTab">Backup</h4>
+            <div class="inventory-filters">
+              <button class="ghost" id="createDbBackup" type="button" data-i18n="admin.backupDb">
+                Backup database
+              </button>
+              <button class="ghost" id="restoreLatestDb" type="button" data-i18n="admin.restoreLatest">
+                Restore latest
+              </button>
+            </div>
+          </div>
+          <div class="admin-list" id="backupList"></div>
+          <h4 data-i18n="admin.backupLogs">Backup logs</h4>
+          <div class="admin-list" id="backupLogs"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="auth-panel" id="authPanel" aria-hidden="true">
+      <div class="auth-card">
+        <div class="admin-header">
+          <h3 data-i18n="auth.title">Account access</h3>
+          <button class="ghost" id="authClose" type="button" aria-label="Close">&times;</button>
+        </div>
+        <form class="auth-form" id="loginForm">
+          <h4 data-i18n="auth.login">Sign in</h4>
+          <input type="email" id="loginEmail" placeholder="Email" data-i18n-placeholder="auth.email" required />
+          <input type="password" id="loginPassword" placeholder="Password" data-i18n-placeholder="auth.password" required />
+          <button class="primary" type="submit" data-i18n="auth.loginAction">Sign in</button>
+          <button class="ghost linklike" id="showRegister" type="button" data-i18n="auth.showRegister">
+            Create new account
+          </button>
+        </form>
+        <form class="auth-form is-hidden" id="registerForm">
+          <h4 data-i18n="auth.register">Create account</h4>
+          <input type="text" id="registerName" placeholder="Full name" data-i18n-placeholder="auth.name" required />
+          <input type="email" id="registerEmail" placeholder="Email" data-i18n-placeholder="auth.email" required />
+          <input type="password" id="registerPassword" placeholder="Password" data-i18n-placeholder="auth.password" required />
+          <button class="secondary" type="submit" data-i18n="auth.registerAction">
+            Create account
+          </button>
+          <button class="ghost linklike" id="showLogin" type="button" data-i18n="auth.showLogin">
+            Back to sign in
+          </button>
+        </form>
+        <div class="auth-actions">
+          <p id="authStatus"></p>
+          <button class="ghost" id="logoutButton" type="button" data-i18n="auth.logout">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="payment-panel" id="paymentPanel" aria-hidden="true">
+      <div class="payment-card">
+        <div class="admin-header">
+          <h3 data-i18n="payment.instructions">Transfer instructions</h3>
+          <button class="ghost" id="paymentClose" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="payment-details">
+          <div>
+            <p class="eyebrow" data-i18n="payment.toNumber">Send to number</p>
+            <p class="payment-value" id="paymentNumber">01023139039</p>
+            <button class="ghost" id="copyNumber" type="button" data-i18n="payment.copyNumber">
+              Copy number
+            </button>
+          </div>
+          <div>
+            <p class="eyebrow" data-i18n="payment.amount">Amount</p>
+            <p class="payment-value" id="paymentAmount">0</p>
+            <button class="ghost" id="copyAmount" type="button" data-i18n="payment.copyAmount">
+              Copy amount
+            </button>
+          </div>
+        </div>
+        <p class="lead" data-i18n="payment.note">
+          Open your wallet app, send the exact amount, then share the receipt with us.
+        </p>
+        <form class="payment-form" id="paymentForm">
+          <input type="text" id="payerName" placeholder="Your name" data-i18n-placeholder="payment.name" required />
+          <input type="tel" id="payerPhone" placeholder="Your phone" data-i18n-placeholder="payment.phone" required />
+          <input
+            type="tel"
+            id="senderWallet"
+            placeholder="Sender wallet number"
+            data-i18n-placeholder="payment.sender"
+            required
+          />
+          <input type="file" id="receiptFile" accept="image/*" />
+          <button class="primary" type="submit" data-i18n="payment.submit">Submit receipt</button>
+        </form>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
